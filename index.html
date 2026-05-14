@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Earth Science Lesson 1 – Detailed Study Notes & Quiz | Grade 8 Bilingual</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Times New Roman", Times, serif;
+      background: #f6f2ea;
+      background-image: radial-gradient(circle at 15% 25%, #e3d9c5 0%, #f6f2ea 80%);
+      display: flex;
+      justify-content: center;
+      padding: 2rem 1rem;
+      min-height: 100vh;
+    }
+    .study-container {
+      max-width: 1000px;
+      width: 100%;
+      background: #fffef8;
+      border: 2px solid #b29668;
+      border-radius: 28px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.25), inset 0 0 0 1px rgba(160,130,70,0.15);
+      padding: 2.5rem 3rem;
+    }
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: #1e3b4f;
+      text-align: center;
+      border-bottom: 3px double #b3873b;
+      padding-bottom: 0.4rem;
+      letter-spacing: 0.5px;
+    }
+    .subtitle {
+      text-align: center;
+      font-size: 1.2rem;
+      color: #5a4e3a;
+      margin: 0.3rem 0 1rem;
+      font-style: italic;
+    }
+    .timer-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      background: #1b2b3a;
+      color: #f7e9c7;
+      padding: 0.6rem 2.2rem;
+      border-radius: 50px;
+      margin: 0 auto 1.8rem;
+      width: fit-content;
+      box-shadow: 0 5px 14px rgba(0,0,0,0.3);
+      font-size: 2.2rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+    .timer-icon {
+      font-size: 2.2rem;
+    }
+    #timerDisplay {
+      background: #0a1a2b;
+      padding: 0.2rem 1.6rem;
+      border-radius: 10px;
+      font-family: "Times New Roman", Times, serif;
+    }
+    .time-warning {
+      color: #e9c234;
+    }
+    .expired-note {
+      color: #b22222;
+      text-align: center;
+      font-weight: bold;
+      margin: 0.5rem 0;
+    }
+    .student-name-row {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin: 0 0 2rem;
+      font-size: 1.2rem;
+    }
+    .student-name-row label {
+      font-weight: bold;
+    }
+    .student-name-row input {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 1.2rem;
+      padding: 0.3rem 0.8rem;
+      border: 1px solid #b5a07e;
+      border-radius: 6px;
+      background: #fefcf5;
+    }
+    .study-section {
+      margin-bottom: 2rem;
+    }
+    .section-heading {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #2f495e;
+      margin: 1.5rem 0 0.6rem;
+      border-left: 8px solid #b3873b;
+      padding-left: 1rem;
+      background: linear-gradient(to right, #fcf7ee, transparent);
+    }
+    .content-text {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      color: #2a3847;
+      margin-bottom: 0.8rem;
+      text-align: justify;
+    }
+    .highlight {
+      background: #f7eddb;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .thai-term {
+      color: #6b4f2e;
+      font-style: italic;
+      margin-left: 3px;
+    }
+    .analogy {
+      background: #e9eef2;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      margin: 0.8rem 0;
+      font-style: italic;
+      border-left: 4px solid #b3873b;
+    }
+    .spheres-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .sphere-card {
+      background: #fdfbf5;
+      border: 1px solid #c8b58b;
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      font-weight: bold;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+    }
+    .sphere-card .icon {
+      font-size: 2rem;
+    }
+    .sphere-card .title {
+      font-size: 1.3rem;
+      margin: 0.3rem 0;
+    }
+    .sphere-card .desc {
+      font-size: 1rem;
+      font-weight: normal;
+      color: #3a4d5e;
+    }
+    .quiz-section {
+      margin-top: 2.5rem;
+      border-top: 2px dashed #b29668;
+      padding-top: 1.5rem;
+    }
+    .quiz-heading {
+      font-size: 1.8rem;
+      color: #1e3b4f;
+      margin-bottom: 1rem;
+    }
+    .question-block {
+      margin-bottom: 1.2rem;
+      padding: 0.5rem 1rem;
+      background: #fcfaf5;
+      border-left: 4px solid #c0a062;
+      border-radius: 8px;
+    }
+    .q-text {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #1f2e3c;
+      margin-bottom: 0.5rem;
+    }
+    .options {
+      margin-left: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.15rem;
+      color: #2d3e4f;
+    }
+    .option-item input[type="radio"] {
+      transform: scale(1.2);
+      accent-color: #b3873b;
+    }
+    .action-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 2rem 0 0.5rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 1.2rem;
+      font-weight: bold;
+      padding: 0.7rem 2.5rem;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.3s;
+      border: none;
+      letter-spacing: 0.8px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+    .submit-btn {
+      background: #1f4e6f;
+      color: #f5dea8;
+      border: 1px solid #b68b3c;
+    }
+    .submit-btn:hover {
+      background: #2a5f82;
+    }
+    .download-btn {
+      background: #0d3b4f;
+      color: #f0dba6;
+      border: 1px solid #c2a255;
+    }
+    .download-btn:hover {
+      background: #144a60;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    .result-summary {
+      text-align: center;
+      font-size: 1.3rem;
+      margin: 1rem 0;
+      font-weight: bold;
+      color: #1f3b4a;
+    }
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      color: #6b5a44;
+      font-size: 0.95rem;
+      border-top: 1px solid #cfbfa5;
+      padding-top: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+<div class="study-container">
+  <h1>🌍 Earth Science · Lesson 1 Study Notes</h1>
+  <div class="subtitle">Grade 8 Bilingual · Read carefully, then test yourself</div>
+
+  <!-- Timer -->
+  <div class="timer-box">
+    <span class="timer-icon">⏳</span>
+    <span id="timerDisplay">30:00</span>
+  </div>
+  <div id="timeUpMessage" class="expired-note" style="display:none;">⏰ Time’s up! Your quiz has been automatically submitted.</div>
+
+  <!-- Student name -->
+  <div class="student-name-row">
+    <label for="studentName">Student Name:</label>
+    <input type="text" id="studentName" placeholder="Enter your name">
+  </div>
+
+  <!-- ================= STUDY NOTES CONTENT ================= -->
+  <div class="study-section">
+    <div class="section-heading">1. The Big Question</div>
+    <p class="content-text">
+      Why is Earth the <span class="highlight">only planet</span> we know of that has beaches, mountains, oceans, and life? 
+      This question starts our journey into Earth Science. We compare a lush Thai beach with the barren landscape of Mars to spark curiosity.
+    </p>
+  </div>
+
+  <div class="study-section">
+    <div class="section-heading">2. This Year's Explorer Missions</div>
+    <p class="content-text">
+      You will become Earth Explorers! Over the year we will investigate:
+    </p>
+    <ul class="content-text" style="margin-left: 2rem;">
+      <li>The Four Spheres of Earth</li>
+      <li>Rocks, Minerals & the Rock Cycle</li>
+      <li>Earthquakes & Volcanoes (Dynamic Earth)</li>
+      <li>Weather and Climate Science</li>
+      <li>Earth's History in Fossils</li>
+      <li>Earth in Space</li>
+    </ul>
+  </div>
+
+  <div class="study-section">
+    <div class="section-heading">3. Thinking Like a Scientist</div>
+    <p class="content-text">
+      Scientists use <strong>“I see… I think… I wonder…”</strong> to make observations, explain, and ask questions. 
+      For example, looking at a glowing ice cave: <em>“I see blue ice. I think it's very old. I wonder how the light enters.”</em>
+    </p>
+  </div>
+
+  <div class="study-section">
+    <div class="section-heading">4. Earth as a Connected System</div>
+    <p class="content-text">
+      Earth is not just a rock – it is a <span class="highlight">system</span> of four interacting spheres:
+    </p>
+    <div class="spheres-grid">
+      <div class="sphere-card">
+        <div class="icon">⛰️</div>
+        <div class="title">Geosphere</div>
+        <div class="desc">Solid Earth (rocks, mountains, interior) <span class="thai-term">(ธรณีภาค)</span></div>
+      </div>
+      <div class="sphere-card">
+        <div class="icon">🌊</div>
+        <div class="title">Hydrosphere</div>
+        <div class="desc">All water (oceans, rivers, ice, vapor) <span class="thai-term">(อุทกภาค)</span></div>
+      </div>
+      <div class="sphere-card">
+        <div class="icon">☁️</div>
+        <div class="title">Atmosphere</div>
+        <div class="desc">Layers of gases / air <span class="thai-term">(บรรยากาศภาค)</span></div>
+      </div>
+      <div class="sphere-card">
+        <div class="icon">🌳</div>
+        <div class="title">Biosphere</div>
+        <div class="desc">All living things <span class="thai-term">(ชีวภาค)</span></div>
+      </div>
+    </div>
+    <p class="content-text">
+      <strong>Interaction example:</strong> A volcano (geosphere) erupts, sending ash into the air (atmosphere), lava flows into the ocean (hydrosphere), and affects plants and animals (biosphere). Nothing happens alone!
+    </p>
+  </div>
+
+  <div class="study-section">
+    <div class="section-heading">5. Branches of Earth Science</div>
+    <p class="content-text">
+      Different scientists study different parts of the Earth system:
+    </p>
+    <ul class="content-text" style="margin-left:2rem;">
+      <li><strong>Geology</strong> – studies the geosphere (rocks, layers, tectonic plates)</li>
+      <li><strong>Meteorology</strong> – studies the atmosphere (weather, climate)</li>
+      <li><strong>Oceanography</strong> – studies the hydrosphere (oceans, currents, marine life)</li>
+      <li><strong>Astronomy</strong> – studies Earth in space (planets, stars, universe)</li>
+    </ul>
+  </div>
+
+  <div class="study-section">
+    <div class="section-heading">6. Earth's Layers – A Virtual Field Trip</div>
+    <p class="content-text">
+      If we could drill from the surface to the center, we would pass through:
+    </p>
+    <ul class="content-text" style="margin-left:2rem;">
+      <li><strong>Crust:</strong> thin, solid outer layer – like the skin of an apple.</li>
+      <li><strong>Mantle:</strong> thick layer of slowly flowing hot rock (like hot asphalt).</li>
+      <li><strong>Outer Core:</strong> liquid iron and nickel; its movement creates Earth's magnetic field.</li>
+      <li><strong>Inner Core:</strong> solid iron and nickel, extremely hot (~5,500°C) – as hot as the surface of the Sun! It remains solid due to immense pressure.</li>
+    </ul>
+    <div class="analogy">
+      🍎 Crust = apple skin · 🫚 Mantle = hot asphalt · 🧲 Outer Core = liquid metal · ☀️ Inner Core = solid & as hot as the Sun
+    </div>
+  </div>
+
+  <div class="study-section">
+    <div class="section-heading">7. The Rock Cycle in a Minute</div>
+    <p class="content-text">
+      Rocks are always changing! The three main types are connected in the rock cycle:
+    </p>
+    <ul class="content-text" style="margin-left:2rem;">
+      <li><strong>Igneous rocks</strong> – form when magma or lava cools and solidifies.</li>
+      <li><strong>Sedimentary rocks</strong> – form from layers of sediment (sand, mud, shells) compressed and cemented together.</li>
+      <li><strong>Metamorphic rocks</strong> – form when existing rocks are changed by heat and pressure.</li>
+    </ul>
+    <p class="content-text">
+      <em>Rocks can change from one type to another over millions of years – the rock cycle never stops!</em>
+    </p>
+  </div>
+
+  <div class="study-section">
+    <div class="section-heading">8. The Geosphere is Dynamic</div>
+    <p class="content-text">
+      The crust is broken into giant puzzle pieces called <span class="highlight">tectonic plates</span>. 
+      These plates move on the flowing mantle, causing earthquakes, volcanoes, and mountain building.
+    </p>
+  </div>
+
+  <div class="study-section">
+    <div class="section-heading">9. Why Earth is Special</div>
+    <p class="content-text">
+      Among all known planets, Earth has:
+      <ul class="content-text" style="margin-left:2rem;">
+        <li>Liquid water on its surface (hydrosphere)</li>
+        <li>A breathable atmosphere rich in oxygen</li>
+        <li>A magnetic field that shields us from solar wind</li>
+        <li>Abundant life (biosphere)</li>
+      </ul>
+      These interconnected features make our home unique.
+    </p>
+  </div>
+
+  <div class="study-section">
+    <div class="section-heading">10. Reflection: Exit Ticket</div>
+    <p class="content-text">
+      At the end of each class, we ask: <strong>“I learned that…”</strong> This helps you and your teacher know what stuck. 
+      Today, the big takeaway is: <span class="highlight">Earth is a complex, connected system of spheres, layers, and cycles, and we can study it like scientists!</span>
+    </p>
+  </div>
+
+  <!-- ================= QUIZ SECTION ================= -->
+  <div class="quiz-section">
+    <div class="quiz-heading">📝 Check Your Understanding (15 Questions)</div>
+    <p class="content-text">Answer all questions. You have the remaining time. Click "Submit & Grade" when finished.</p>
+    <form id="quizForm">
+      <div id="quizContainer"></div>
+    </form>
+
+    <div class="action-buttons">
+      <button type="button" id="submitQuizBtn" class="btn submit-btn" onclick="gradeQuiz()">✔ Submit & Grade</button>
+      <button type="button" id="downloadReportBtn" class="btn download-btn" onclick="downloadWordReport()" disabled>📥 Download Grading Report (Word)</button>
+    </div>
+    <div id="resultMessage" class="result-summary"></div>
+  </div>
+
+  <footer>🌏 You are now an Earth Explorer. Keep asking “I see… I think… I wonder…”</footer>
+</div>
+
+<script>
+  // Quiz data (15 questions covering all key topics)
+  const quizQuestions = [
+    { q: "What is the main reason Earth is unique among known planets?", opts: ["It has a moon", "It has liquid water, a breathable atmosphere, and life", "It is the third planet from the Sun", "It has volcanoes"], ans: 1 },
+    { q: "Which sphere contains all the water on Earth?", opts: ["Geosphere", "Atmosphere", "Hydrosphere", "Biosphere"], ans: 2 },
+    { q: "The solid Earth (rocks, mountains, interior) belongs to which sphere?", opts: ["Biosphere", "Hydrosphere", "Geosphere", "Atmosphere"], ans: 2 },
+    { q: "What does the atmosphere include?", opts: ["All living things", "Layers of gases / air", "Oceans and rivers", "Earth's magnetic field"], ans: 1 },
+    { q: "Which branch of science studies weather?", opts: ["Geology", "Oceanography", "Meteorology", "Astronomy"], ans: 2 },
+    { q: "Earth's outer core is:", opts: ["Solid iron", "Liquid iron and nickel", "Molten rock", "A gas layer"], ans: 1 },
+    { q: "The mantle is often described as:", opts: ["Thin apple skin", "Liquid metal soup", "Slowly flowing hot rock (like hot asphalt)", "A magnetic shield"], ans: 2 },
+    { q: "Which rock type forms from cooled magma or lava?", opts: ["Sedimentary", "Metamorphic", "Igneous", "Fossil"], ans: 2 },
+    { q: "Sedimentary rocks are formed by:", opts: ["Heat and pressure", "Compaction and cementation of sediment layers", "Melting and cooling", "Volcanic eruptions"], ans: 1 },
+    { q: "The 'I see… I think… I wonder…' method helps you:", opts: ["Memorise facts", "Make observations and ask scientific questions", "Finish tests faster", "Learn only vocabulary"], ans: 1 },
+    { q: "Which layer of the Earth is the thinnest?", opts: ["Mantle", "Outer core", "Inner core", "Crust"], ans: 3 },
+    { q: "The rock cycle shows that:", opts: ["Rocks never change", "Rocks can change from one type to another over time", "Only igneous rocks exist", "Metamorphic rocks are the oldest"], ans: 1 },
+    { q: "Geology is the study of:", opts: ["Weather", "Oceans", "Rocks and Earth's interior", "Planets"], ans: 2 },
+    { q: "What protects Earth from harmful solar wind?", opts: ["The atmosphere only", "The magnetic field (from the outer core)", "The hydrosphere", "The biosphere"], ans: 1 },
+    { q: "The main idea of the first lesson is:", opts: ["Earth is just a big rock", "Earth is a connected system of spheres, layers, and cycles", "Volcanoes are the most important", "Only biologists study Earth"], ans: 1 }
+  ];
+
+  // Build quiz UI
+  const quizContainer = document.getElementById('quizContainer');
+  quizQuestions.forEach((item, idx) => {
+    const block = document.createElement('div');
+    block.className = 'question-block';
+    block.innerHTML = `
+      <div class="q-text">${idx+1}. ${item.q}</div>
+      <div class="options">
+        ${item.opts.map((opt, i) => `
+          <label class="option-item">
+            <input type="radio" name="q${idx}" value="${i}"> ${opt}
+          </label>
+        `).join('')}
+      </div>`;
+    quizContainer.appendChild(block);
+  });
+
+  // Timer logic (30 minutes)
+  let timeLeft = 30 * 60;
+  let timerInterval;
+  let timerExpired = false;
+  const timerDisplay = document.getElementById('timerDisplay');
+  const timeUpMessage = document.getElementById('timeUpMessage');
+  const submitBtn = document.getElementById('submitQuizBtn');
+  const downloadBtn = document.getElementById('downloadReportBtn');
+  const resultMsg = document.getElementById('resultMessage');
+  let graded = false;
+  let studentAnswers = new Array(quizQuestions.length).fill(null);
+  let correctCount = 0;
+
+  function updateTimerDisplay() {
+    const mins = Math.floor(timeLeft / 60);
+    const secs = timeLeft % 60;
+    timerDisplay.textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
+    if (timeLeft <= 60 && timeLeft > 0) {
+      timerDisplay.classList.add('time-warning');
+    } else {
+      timerDisplay.classList.remove('time-warning');
+    }
+    if (timeLeft <= 0) {
+      timerDisplay.style.color = '#cc3333';
+    }
+  }
+
+  function disableQuiz() {
+    const radios = document.querySelectorAll('input[type="radio"]');
+    radios.forEach(r => r.disabled = true);
+    submitBtn.disabled = true;
+    timeUpMessage.style.display = 'block';
+  }
+
+  function autoSubmit() {
+    if (!timerExpired) {
+      timerExpired = true;
+      disableQuiz();
+      gradeQuiz(true);
+    }
+  }
+
+  function startTimer() {
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      updateTimerDisplay();
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        autoSubmit();
+      }
+    }, 1000);
+  }
+  startTimer();
+
+  // Grade function
+  function gradeQuiz(auto = false) {
+    if (timerExpired && !auto) return;
+    if (graded) return;
+    // Collect answers
+    studentAnswers = [];
+    correctCount = 0;
+    for (let i = 0; i < quizQuestions.length; i++) {
+      const selected = document.querySelector(`input[name="q${i}"]:checked`);
+      let chosen = null;
+      if (selected) chosen = parseInt(selected.value);
+      studentAnswers.push(chosen);
+      if (chosen === quizQuestions[i].ans) correctCount++;
+    }
+    // Lock UI
+    if (!timerExpired) {
+      clearInterval(timerInterval);
+      disableQuiz();
+      timerExpired = true;
+      timeUpMessage.style.display = 'block';
+    }
+    graded = true;
+    resultMsg.innerHTML = `Your score: <strong>${correctCount}</strong> out of ${quizQuestions.length} (${((correctCount/quizQuestions.length)*100).toFixed(1)}%)`;
+    downloadBtn.disabled = false;
+    submitBtn.disabled = true;
+  }
+
+  // Download Word report
+  function downloadWordReport() {
+    if (!graded) {
+      alert("Please submit the quiz first.");
+      return;
+    }
+    const studentName = document.getElementById('studentName').value || 'Student';
+    const now = new Date().toLocaleDateString();
+    let tableRows = `<tr><th>No.</th><th>Question</th><th>Your Answer</th><th>Correct Answer</th><th>Points</th></tr>`;
+    quizQuestions.forEach((item, idx) => {
+      const chosen = studentAnswers[idx];
+      const studentAnsText = (chosen !== null) ? item.opts[chosen] : 'Not answered';
+      const correctAnsText = item.opts[item.ans];
+      const point = (chosen === item.ans) ? '1' : '0';
+      tableRows += `<tr>
+        <td style="text-align:center;">${idx+1}</td>
+        <td>${item.q}</td>
+        <td>${studentAnsText}</td>
+        <td><strong>${correctAnsText}</strong></td>
+        <td style="text-align:center;">${point}</td>
+      </tr>`;
+    });
+
+    const wordHTML = `
+      <html xmlns:o="urn:schemas-microsoft-com:office:office"
+            xmlns:w="urn:schemas-microsoft-com:office:word"
+            xmlns="http://www.w3.org/TR/REC-html40">
+      <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <title>Earth Science Lesson 1 Study Notes – Grading Report</title>
+        <style>
+          body { font-family: "Times New Roman", Times, serif; font-size: 10pt; margin: 1in; }
+          h2 { font-size: 16pt; text-align: center; }
+          table { width: 100%; border-collapse: collapse; margin-top: 0.3in; }
+          th, td { border: 1px solid #222; padding: 6px 8px; font-size: 10pt; }
+          th { background: #e0d3b8; font-weight: bold; text-align: center; }
+          td { font-size: 10pt; }
+          .summary { font-size: 12pt; font-weight: bold; margin: 0.2in 0; }
+        </style>
+      </head>
+      <body>
+        <h2>🌍 Earth Science · Lesson 1 Study Notes Quiz<br>Grading Report</h2>
+        <p><strong>Student:</strong> ${studentName} &nbsp;&nbsp; <strong>Date:</strong> ${now}</p>
+        <p class="summary">Score: ${correctCount}/${quizQuestions.length} (${((correctCount/quizQuestions.length)*100).toFixed(1)}%)</p>
+        <table>${tableRows}</table>
+        <p style="margin-top:0.2in; font-size:10pt;">This report tracks your understanding of Earth’s spheres, layers, rock cycle, and scientific thinking. Use it for revision.</p>
+      </body>
+      </html>
+    `;
+    const blob = new Blob(['\ufeff' + wordHTML], { type: 'application/msword' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `EarthScience_StudyNotes_Report_${studentName.replace(/\s+/g, '_')}.doc`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }
+</script>
+</body>
+</html>
